@@ -1,0 +1,24 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix interactive --ignore-scripts
+      - run: node --test skill/tests/*.test.mjs evaluations/*.test.mjs
+      - run: python3 -m unittest discover -s evaluations
+      - run: npm test --prefix interactive
+      - run: python3 tools/plugin.py && python3 tools/desktop.py
+      - run: node interactive/smoke.mjs

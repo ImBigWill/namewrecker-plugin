@@ -1,0 +1,37 @@
+name: Improve an existing feature
+description: Help us fix a rough spot in the current experience.
+title: "[improvement] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional examples. Leave out real client names, private drafts, account details, tokens and security vulnerabilities.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does this belong?
+      options:
+        - Codex plugin
+        - Agent skill
+        - Website
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Where did you get stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What small change would help?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and platform, if relevant
+      placeholder: e.g. 2.18.0, Codex on macOS

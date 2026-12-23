@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{--display:Arial,sans-serif;--mono:monospace;color-scheme:light dark;font:15px system-ui}
+*{box-sizing:border-box}
+body{margin:0;padding:12px}
+h1{font-size:22px;margin:0 0 16px}
+main{display:grid;gap:clamp(8px,2vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
+main :not(svg)>svg,#detail :not(svg)>svg{display:block;width:100%;height:auto}
+main button{background:none;color:inherit;padding:0;text-align:left;align-self:start}
+main button svg{box-shadow:0 2px 12px #0005}
+main button span{display:block;padding:9px 2px;font-weight:700;overflow-wrap:anywhere}
+/*hero*/
+.turn{animation:turn 40s linear infinite}
+.lit{animation:lit .01s calc(var(--c)*14ms) both}
+.gate svg{animation:drop .6s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes lit{from{opacity:0}}
+@keyframes drop{from{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+button{cursor:pointer;font:inherit;border:0;border-radius:6px}
+button[aria-pressed=true]{outline:3px solid currentColor;outline-offset:3px}
+button:focus-visible{outline:3px dashed Highlight;outline-offset:3px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+footer button{font-weight:700;padding:10px 14px;background:#caff46;color:#191128}
+#status{overflow-wrap:anywhere}
+
+#detail{margin:18px 0 0;overflow-wrap:anywhere}
+#detail .notes{padding:18px 0}
+#detail .notes p{line-height:1.45;margin:4px 0 16px;max-width:65ch}
+#detail small{font:700 12px monospace;letter-spacing:.05em}
+#detail summary{cursor:pointer;font-weight:bold;padding:8px 0}
+#detail i{display:inline-block;height:18px;width:18px;border:1px solid;vertical-align:middle;margin:4px}
+#book{background:Canvas;color:CanvasText;border:1px solid}
+footer span{flex:1 0 100%}
+textarea{width:100%;height:120px;box-sizing:border-box}
+</style></head><body>
+<h1>Which one would you put on the door?</h1>
+<main></main><section id="detail" hidden></section><footer><span id="status" role="status">Waiting for three directions…</span><button disabled id="choose">Use this direction</button><button id="book" hidden>Download brand book</button></footer><textarea hidden readonly aria-label="Brand book HTML"></textarea>
+<script>/*bundle*/</script></body></html>

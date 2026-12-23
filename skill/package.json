@@ -1,0 +1,39 @@
+{
+  "name": "namewrecker",
+  "version": "2.18.0",
+  "description": "Assess an existing name, develop alternatives and build a brand in your own assistant. Includes optional local name checks and domain lookup tools.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "namewrecker": "./scripts/install.mjs",
+    "namewrecker-check": "./scripts/check-names.mjs",
+    "namewrecker-domains": "./scripts/check-domains.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "references/",
+    "scripts/"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-names.mjs",
+    "domains": "node scripts/check-domains.mjs",
+    "install-skill": "node scripts/install.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "naming",
+    "branding",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini",
+    "rdap",
+    "brand-identity"
+  ]
+}

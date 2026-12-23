@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "namewrecker",
+  "description": "Assess names, ask for a No filter roast, explore brand directions and export editable posters to Namewrecker Studio.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Namewrecker",
+        "developerName": "Lovable Gazelle",
+        "category": "Productivity",
+        "shortDescription": "Test a name, roast it or find a better one.",
+        "defaultPrompt": [
+          "Use Namewrecker to compare three brand directions for an evening bike school for adults who have never ridden.",
+          "No filter. Roast the name I give you. Tell me what works, what falls apart and how to test it."
+        ],
+        "capabilities": [
+          "Read"
+        ]
+      }
+    }
+  }
+}

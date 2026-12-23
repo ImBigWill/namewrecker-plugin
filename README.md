@@ -1,0 +1,114 @@
+![Namewrecker by Lovable Gazelle. Should you keep the name or kill it?](assets/namewrecker.png)
+
+<p align="center">
+  <a href="#try-it-in-one-minute"><b>Try it</b></a> ·
+  <a href="#codex-plugin">Codex plugin</a> ·
+  <a href="#standalone-skill">Agent skill</a> ·
+  <a href="https://github.com/ImBigWill/namewrecker-plugin/issues/new/choose">Feedback</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+# Namewrecker
+
+**Your favorite name deserves a second opinion before you put it on a truck.**
+
+Namewrecker is a naming coach for your own AI assistant. Bring a business, a product, a shortlist, or a name you’ve already paid to put on the truck. Get a recommendation, the best argument against it, and a cheap way to find out who’s right.
+
+## Try it in one minute
+
+Copy the [coaching guide](skill/SKILL.md) into your assistant or install one of the options below. Try this fictional brief.
+
+> I’m starting a mobile tire repair service called Slow Leak. People call us from the shoulder of the highway. Should I keep it?
+
+**My call** · Change it. “Slow” describes the puncture. A driver waiting on the shoulder could just as easily hear it as your arrival time.
+
+**Try this** · Say “I called Slow Leak. They’re on their way.” Ask a friend what they think you just told them about the wait.
+
+<details>
+<summary><b>Same brief, No filter on</b> · Strong language</summary>
+
+> **FUCK NO.** I’ve got a flat on the interstate and the first thing your dispatcher said was “Slow.”
+
+Ask for a roast or say “No filter” in the chat. Say “keep it clean” to switch back. The joke belongs in the critique. The customer copy stays clean unless you ask otherwise.
+
+</details>
+
+These are sample answers. Your assistant writes its own. Sometimes the best fix costs less than a new sign. [Meet the café with a hidden hours sign.](examples/night-shift.md)
+
+## Pick one installation
+
+| If you want… | Choose | What you get |
+| --- | --- | --- |
+| A workshop in Codex | [Codex plugin](#codex-plugin) | The skill and four local tools, including a comparison of three poster concepts |
+| Coaching in an agent that reads SKILL.md | [Standalone skill](#standalone-skill) | The same method, reference guides and optional command-line checks |
+| One quick opinion | [Coaching guide](skill/SKILL.md) | Plain text to paste into a conversation |
+
+The plugin includes the skill. Installing both in the same assistant can give you two copies.
+
+### Codex plugin
+
+Use Node.js 24 or newer and a Codex CLI with plugin support. Download **Namewrecker-Desktop-2.18.0.zip** from [Releases](https://github.com/ImBigWill/namewrecker-plugin/releases), or [build the ZIP yourself](interactive/BUILD.md). Run these commands from the folder containing the ZIP. Keep the extracted folder in place.
+
+```sh
+unzip Namewrecker-Desktop-2.18.0.zip -d namewrecker-2.18.0
+codex plugin marketplace add "$PWD/namewrecker-2.18.0/Namewrecker"
+codex plugin add namewrecker@namewrecker-community
+codex plugin list
+```
+
+Open a fresh local Codex chat and select Namewrecker from the **@** menu. If it’s missing, check that the plugin is enabled, the extracted folder still contains `.agents/plugins/marketplace.json`, and your desktop app can find Node. Restart Codex after installation if needed.
+
+### Standalone skill
+
+From a checkout with Node.js 20 or newer, preview the install location first. A normal install replaces an existing copy at that location. Back up any local changes.
+
+```sh
+node skill/scripts/install.mjs --agent=codex --dry-run
+node skill/scripts/install.mjs --agent=codex
+```
+
+For other agents, see [installation options](skill/README.md). You can also copy the `skill/` directory into your agent’s skills directory under the name `namewrecker`.
+
+## Take it past the first verdict
+
+| What you’re stuck on | Try saying |
+| --- | --- |
+| Everything sounds like a software company | “Give me three directions for a bike repair class after the last bus leaves. Make one so simple it feels obvious.” |
+| You’ve narrowed it down to two | “Put both names in a voicemail. Which one will someone spell right tomorrow?” |
+| The name is locked | “Keep Last Bus exactly. Make it obvious on a street poster that I teach bike repair.” |
+| You need to show a partner | “Give me three finished directions with a line, a visual idea and a test for each.” |
+
+The plugin’s [local server](interactive/desktop.mjs) provides `coaching_guide`, `leap`, `check_piece` and `compare_directions`. The [workshop format](skill/references/workshop.md) lets you move a decision between tools by hand.
+
+## Your data and your account
+
+- Namewrecker requires no API key or separate account. Your assistant’s usage limits, charges and data settings apply.
+- The desktop tools run locally. Your assistant still receives the material you share with it. Check exported drafts before sending them anywhere.
+- The optional domain checker contacts external services. A lookup cannot establish trademark clearance, and a model’s hunch cannot tell you what customers remember.
+
+## Contribute
+
+[Report a bug, suggest an improvement or pitch an idea](https://github.com/ImBigWill/namewrecker-plugin/issues/new/choose). Fictional examples are especially helpful. Keep real client briefs, credentials and transcripts out of issues.
+
+<details>
+<summary>Build and test from source</summary>
+
+Use Node.js 24+, npm and Python 3.11+ from the repository root.
+
+```sh
+npm ci --prefix interactive --ignore-scripts
+node --test skill/tests/*.test.mjs evaluations/*.test.mjs
+python3 -m unittest discover -s evaluations
+npm test --prefix interactive
+python3 tools/plugin.py
+python3 tools/desktop.py
+node interactive/smoke.mjs
+```
+
+See [contributing](CONTRIBUTING.md), [how we evaluate names](EVALUATION.md) and the [roadmap](ROADMAP.md).
+
+</details>
+
+---
+
+A product by [Lovable Gazelle](https://lovablegazelle.com/). The plugin and skill are [MIT licensed](LICENSE). Bundled dependencies retain their own licenses.
