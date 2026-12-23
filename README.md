@@ -112,3 +112,5 @@ See [contributing](CONTRIBUTING.md), [how we evaluate names](EVALUATION.md) and 
 ---
 
 A product by [Lovable Gazelle](https://lovablegazelle.com/). The plugin and skill are [MIT licensed](LICENSE). Bundled dependencies retain their own licenses.
+
+The MIT license covers the code. It does not grant rights to the Namewrecker or Lovable Gazelle names or logos. If you publish a modified version, please give it your own name.
