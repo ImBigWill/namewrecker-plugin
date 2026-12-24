@@ -1,6 +1,7 @@
-"""Build a local marketplace from the skill and locked SDK dependencies."""
+"""Build the Codex ZIP and the committed copy that Codex installs from GitHub."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -38,6 +39,19 @@ def build():
     with ZipFile(path, "w") as archive:
         for name, data in sorted(files.items()):
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+    # The root marketplace points here so Codex can install from the repository.
+    committed = ROOT / "plugins/codex"
+    if committed.exists():
+        shutil.rmtree(committed)
+    for name, data in files.items():
+        if name.startswith(PREFIX):
+            target = committed / name.removeprefix(PREFIX)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+    marketplace["plugins"][0]["source"]["path"] = "./plugins/codex"
+    root_market = ROOT / ".agents/plugins/marketplace.json"
+    root_market.parent.mkdir(parents=True, exist_ok=True)
+    root_market.write_bytes(encode(marketplace))
     return path
 
 if __name__ == "__main__":

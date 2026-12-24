@@ -71,16 +71,30 @@ claude plugin update namewrecker@namewrecker-community
 
 ### Codex plugin
 
-Use Node.js 24 or newer and a Codex CLI with plugin support. Download **Namewrecker-Desktop-2.19.0.zip** from [Releases](https://github.com/ImBigWill/namewrecker-plugin/releases), or [build the ZIP yourself](interactive/BUILD.md). Run these commands from the folder containing the ZIP. Keep the extracted folder in place.
+Use Node.js 24 or newer and a Codex CLI with plugin support. Run these in your terminal.
 
 ```sh
-unzip Namewrecker-Desktop-2.19.0.zip -d namewrecker-2.19.0
-codex plugin marketplace add "$PWD/namewrecker-2.19.0/Namewrecker"
+codex plugin marketplace add ImBigWill/namewrecker-plugin
 codex plugin add namewrecker@namewrecker-community
-codex plugin list
 ```
 
-Open a fresh local Codex chat and select Namewrecker from the **@** menu. If it’s missing, check that the plugin is enabled, the extracted folder still contains `.agents/plugins/marketplace.json`, and your desktop app can find Node. Restart Codex after installation if needed.
+Open a fresh local Codex chat and select Namewrecker from the **@** menu. If it’s missing, check that the plugin is enabled and your desktop app can find Node. Restart Codex after installation if needed.
+
+Installed from a ZIP before? Remove that copy first, then run the two commands above.
+
+```sh
+codex plugin remove namewrecker@namewrecker-community
+codex plugin marketplace remove namewrecker-community
+```
+
+To update a GitHub install later, run these and start a new chat.
+
+```sh
+codex plugin marketplace upgrade namewrecker-community
+codex plugin add namewrecker@namewrecker-community
+```
+
+Need an offline copy? Each [release](https://github.com/ImBigWill/namewrecker-plugin/releases) includes a Codex ZIP. Extract it, keep the folder in place and use its `Namewrecker` folder as the marketplace source.
 
 ### Standalone skill
 

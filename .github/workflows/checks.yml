@@ -21,6 +21,6 @@ jobs:
       - run: python3 -m unittest discover -s evaluations
       - run: npm test --prefix interactive
       - run: python3 tools/plugin.py && python3 tools/desktop.py && python3 tools/claude.py
-      - name: Committed Claude Code plugin matches the source
-        run: test -z "$(git status --porcelain -- plugins)" || { git status --short -- plugins; exit 1; }
+      - name: Committed plugins match the source
+        run: test -z "$(git status --porcelain -- plugins .agents)" || { git status --short -- plugins .agents; exit 1; }
       - run: node interactive/smoke.mjs

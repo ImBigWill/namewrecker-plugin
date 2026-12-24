@@ -1,0 +1,20 @@
+{
+  "name": "namewrecker-community",
+  "plugins": [
+    {
+      "name": "namewrecker",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ],
+  "interface": {
+    "displayName": "Namewrecker by Lovable Gazelle"
+  }
+}

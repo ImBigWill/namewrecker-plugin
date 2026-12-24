@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {mkdtempSync,rmSync,readFileSync} from "node:fs";
+import {mkdtempSync,rmSync,readFileSync,readdirSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {join,relative,resolve} from "node:path";
 import {Client} from "@modelcontextprotocol/sdk/client/index.js";
 import {StdioClientTransport} from "@modelcontextprotocol/sdk/client/stdio.js";
 
@@ -36,6 +36,16 @@ try {
   const cwd = join(root,manifest.plugins[0].source.path);
   assert.equal(JSON.parse(readFileSync(join(cwd,"plugin.json"))).version,version);
   await exercise({command:process.execPath,args:["server.mjs"],cwd});
+
+  // Codex installs this copy from GitHub. It must match the ZIP.
+  const github = JSON.parse(readFileSync(".agents/plugins/marketplace.json"));
+  assert.equal(github.name,"namewrecker-community");
+  const codex = resolve(github.plugins[0].source.path);
+  const list = path => readdirSync(path,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>relative(path,join(f.parentPath,f.name))).sort();
+  assert.deepEqual(list(codex),list(cwd));
+  for (const file of list(cwd))
+    assert.deepEqual(readFileSync(join(codex,file)),readFileSync(join(cwd,file)),file+" differs from the ZIP");
+  await exercise({command:process.execPath,args:["server.mjs"],cwd:codex});
 
   const market = JSON.parse(readFileSync(".claude-plugin/marketplace.json"));
   assert.equal(market.name,"namewrecker-community");

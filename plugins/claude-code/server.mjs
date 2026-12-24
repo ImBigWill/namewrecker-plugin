@@ -37095,7 +37095,7 @@ function registerComparison(server2, html) {
 
 // desktop.mjs
 var read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-var version2 = "2.19.0";
+var version2 = "2.20.0";
 var base = "./skills/namewrecker/";
 var guide = read(base + "SKILL.md").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trimStart();
 var topics = readdirSync(new URL(base + "references/", import.meta.url)).filter((file2) => file2.endsWith(".md")).map((file2) => file2.slice(0, -3)).sort();
