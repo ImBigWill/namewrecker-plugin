@@ -4,6 +4,7 @@
   <a href="#try-it-in-one-minute"><b>Try it</b></a> ·
   <a href="#claude-code-plugin">Claude Code plugin</a> ·
   <a href="#codex-plugin">Codex plugin</a> ·
+  <a href="https://x.ai/bot/xdYxn9tiYtYA-EHkRDX02">Grok Bot</a> ·
   <a href="#standalone-skill">Agent skill</a> ·
   <a href="https://github.com/ImBigWill/namewrecker-plugin/issues/new/choose">Feedback</a> ·
   <a href="LICENSE">MIT</a>
@@ -42,6 +43,7 @@ These are sample answers. Your assistant writes its own. Sometimes the best fix 
 | --- | --- | --- |
 | A workshop in Claude Code | [Claude Code plugin](#claude-code-plugin) | The skill and four local tools. Poster directions arrive as text |
 | A workshop in Codex | [Codex plugin](#codex-plugin) | The skill and four local tools, including a comparison of three poster concepts |
+| Naming advice in the Grok Bot app | [Add to Grok Bot](https://x.ai/bot/xdYxn9tiYtYA-EHkRDX02) | Chat coaching with optional No filter. The four local tools are only in the plugins |
 | Coaching in an agent that reads SKILL.md | [Standalone skill](#standalone-skill) | The same method, reference guides and optional command-line checks |
 | One quick opinion | [Coaching guide](skill/SKILL.md) | Plain text to paste into a conversation |
 
