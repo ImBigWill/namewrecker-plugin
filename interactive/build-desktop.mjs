@@ -5,7 +5,8 @@ import {html} from "./widget-build.mjs";
 const here=fileURLToPath(new URL(".",import.meta.url));
 const out=new URL("../runs/desktop/",import.meta.url);
 writeFileSync(new URL("widget.html",out),html);
-const {metafile} = buildSync({metafile:true,
+const {version} = JSON.parse(readFileSync(new URL("../skill/package.json",import.meta.url),"utf8"));
+const {metafile} = buildSync({metafile:true,define:{PLUGIN_VERSION:JSON.stringify(version)},
   absWorkingDir:here,entryPoints:["desktop.mjs"],platform:"node",format:"esm",
   target:"node24",bundle:true,legalComments:"eof",
   banner:{js:'import { createRequire } from "node:module";const require=createRequire(import.meta.url);'},

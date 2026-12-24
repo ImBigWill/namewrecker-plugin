@@ -12,6 +12,7 @@ body:
       label: Where does this belong?
       options:
         - Codex plugin
+        - Claude Code plugin
         - Agent skill
         - Website
         - Documentation
@@ -34,4 +35,4 @@ body:
     id: version
     attributes:
       label: Version and platform, if relevant
-      placeholder: e.g. 2.18.0, Codex on macOS
+      placeholder: e.g. 2.19.0, Codex on macOS

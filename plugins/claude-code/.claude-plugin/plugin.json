@@ -1,0 +1,18 @@
+{
+  "name": "namewrecker",
+  "displayName": "Namewrecker",
+  "version": "2.19.0",
+  "description": "Assess names, ask for a No filter roast, explore brand directions and export editable posters to Namewrecker Studio.",
+  "author": {
+    "name": "Lovable Gazelle",
+    "url": "https://lovablegazelle.com/"
+  },
+  "homepage": "https://namewrecker.com/",
+  "repository": "https://github.com/ImBigWill/namewrecker-plugin",
+  "license": "MIT",
+  "keywords": [
+    "naming",
+    "branding",
+    "brand-identity"
+  ]
+}

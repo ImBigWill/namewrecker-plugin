@@ -1,0 +1,16 @@
+{
+  "name": "namewrecker-community",
+  "description": "Namewrecker, the naming coach by Lovable Gazelle.",
+  "owner": {
+    "name": "Lovable Gazelle",
+    "url": "https://lovablegazelle.com/"
+  },
+  "plugins": [
+    {
+      "name": "namewrecker",
+      "source": "./plugins/claude-code",
+      "description": "Assess names, ask for a No filter roast and explore brand directions.",
+      "category": "productivity"
+    }
+  ]
+}

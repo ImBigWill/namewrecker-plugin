@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="#try-it-in-one-minute"><b>Try it</b></a> ·
+  <a href="#claude-code-plugin">Claude Code plugin</a> ·
   <a href="#codex-plugin">Codex plugin</a> ·
   <a href="#standalone-skill">Agent skill</a> ·
   <a href="https://github.com/ImBigWill/namewrecker-plugin/issues/new/choose">Feedback</a> ·
@@ -39,19 +40,42 @@ These are sample answers. Your assistant writes its own. Sometimes the best fix 
 
 | If you want… | Choose | What you get |
 | --- | --- | --- |
+| A workshop in Claude Code | [Claude Code plugin](#claude-code-plugin) | The skill and four local tools. Poster directions arrive as text |
 | A workshop in Codex | [Codex plugin](#codex-plugin) | The skill and four local tools, including a comparison of three poster concepts |
 | Coaching in an agent that reads SKILL.md | [Standalone skill](#standalone-skill) | The same method, reference guides and optional command-line checks |
 | One quick opinion | [Coaching guide](skill/SKILL.md) | Plain text to paste into a conversation |
 
-The plugin includes the skill. Installing both in the same assistant can give you two copies.
+Each plugin includes the skill. Installing both in the same assistant can give you two copies.
+
+### Claude Code plugin
+
+Use Claude Code and Node.js 24 or newer. Run these in your terminal.
+
+```sh
+claude plugin marketplace add ImBigWill/namewrecker-plugin
+claude plugin install namewrecker@namewrecker-community
+```
+
+Start a new session and describe what you’re naming, or run `/namewrecker:namewrecker`. If you installed the standalone skill in Claude Code before, remove it first so you don’t have two copies.
+
+Claude Code asks before it uses each tool. To approve all four at once, open `/permissions` and allow `mcp__plugin_namewrecker_namewrecker`. They run on your computer and make no network calls.
+
+The terminal shows poster directions as text. To see them as posters, ask for a workshop file and choose **Open workshop** at [namewrecker.com](https://namewrecker.com/#home).
+
+To update later, run these and start a new session.
+
+```sh
+claude plugin marketplace update namewrecker-community
+claude plugin update namewrecker@namewrecker-community
+```
 
 ### Codex plugin
 
-Use Node.js 24 or newer and a Codex CLI with plugin support. Download **Namewrecker-Desktop-2.18.0.zip** from [Releases](https://github.com/ImBigWill/namewrecker-plugin/releases), or [build the ZIP yourself](interactive/BUILD.md). Run these commands from the folder containing the ZIP. Keep the extracted folder in place.
+Use Node.js 24 or newer and a Codex CLI with plugin support. Download **Namewrecker-Desktop-2.19.0.zip** from [Releases](https://github.com/ImBigWill/namewrecker-plugin/releases), or [build the ZIP yourself](interactive/BUILD.md). Run these commands from the folder containing the ZIP. Keep the extracted folder in place.
 
 ```sh
-unzip Namewrecker-Desktop-2.18.0.zip -d namewrecker-2.18.0
-codex plugin marketplace add "$PWD/namewrecker-2.18.0/Namewrecker"
+unzip Namewrecker-Desktop-2.19.0.zip -d namewrecker-2.19.0
+codex plugin marketplace add "$PWD/namewrecker-2.19.0/Namewrecker"
 codex plugin add namewrecker@namewrecker-community
 codex plugin list
 ```
@@ -78,12 +102,12 @@ For other agents, see [installation options](skill/README.md). You can also copy
 | The name is locked | “Keep Last Bus exactly. Make it obvious on a street poster that I teach bike repair.” |
 | You need to show a partner | “Give me three finished directions with a line, a visual idea and a test for each.” |
 
-The plugin’s [local server](interactive/desktop.mjs) provides `coaching_guide`, `leap`, `check_piece` and `compare_directions`. The [workshop format](skill/references/workshop.md) lets you move a decision between tools by hand.
+The [local server](interactive/desktop.mjs) provides `coaching_guide`, `leap`, `check_piece` and `compare_directions`. The [workshop format](skill/references/workshop.md) lets you move a decision between tools by hand.
 
 ## Your data and your account
 
 - Namewrecker requires no API key or separate account. Your assistant’s usage limits, charges and data settings apply.
-- The desktop tools run locally. Your assistant still receives the material you share with it. Check exported drafts before sending them anywhere.
+- The plugin tools run locally. Your assistant still receives the material you share with it. Check exported drafts before sending them anywhere.
 - The optional domain checker contacts external services. A lookup cannot establish trademark clearance, and a model’s hunch cannot tell you what customers remember.
 
 ## Contribute
@@ -102,6 +126,7 @@ python3 -m unittest discover -s evaluations
 npm test --prefix interactive
 python3 tools/plugin.py
 python3 tools/desktop.py
+python3 tools/claude.py
 node interactive/smoke.mjs
 ```
 
