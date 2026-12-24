@@ -108,3 +108,16 @@ test("text stays readable on every palette",()=>{
     assert.ok(ratio(s.onAccent,s.accent)>=4.5,s.key+" accent");
   }
 });
+
+import {clean} from "./mcp.mjs";
+test("tool input is trimmed, limited and stripped of unknown fields",()=>{
+  const schema={type:"object",properties:{
+    name:{type:"string",minLength:1,maxLength:5},count:{type:"integer",minimum:1,maximum:3},
+    list:{type:"array",minItems:1,maxItems:2,items:{type:"string",enum:["a","b"]}}
+  },required:["name"]};
+  assert.deepEqual(clean(schema,{name:" Bob ",extra:1}),{name:"Bob"});
+  assert.deepEqual(clean(schema,{name:"Bob",count:3,list:["a"]}),{name:"Bob",count:3,list:["a"]});
+  for(const bad of [null,[],"x",{},{name:" "},{name:"Robert"},{name:1},{name:"Bob",count:4},{name:"Bob",count:1.5},{name:"Bob",list:[]},{name:"Bob",list:["c"]},{name:"Bob",list:["a","a","a"]}])
+    assert.throws(()=>clean(schema,bad));
+  assert.throws(()=>clean({...schema,additionalProperties:false},{name:"Bob",extra:1}),/unknown field/);
+});

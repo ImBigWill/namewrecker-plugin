@@ -22,6 +22,10 @@ def build():
         "homepage": "https://namewrecker.com/",
         "repository": "https://github.com/ImBigWill/namewrecker-plugin",
         "license": "MIT",
+        "icon": "./.claude-plugin/icon.png",
+        "documentationUrl": "https://github.com/ImBigWill/namewrecker-plugin#readme",
+        "supportUrl": "https://namewrecker.com/support/",
+        "privacyPolicyUrl": "https://namewrecker.com/privacy/",
         "keywords": ["naming", "branding", "brand-identity"],
     }
     servers = {"mcpServers": {"namewrecker": {
@@ -32,8 +36,9 @@ def build():
     (PLUGIN / ".claude-plugin").mkdir()
     for path, data in [(".claude-plugin/plugin.json", manifest), (".mcp.json", servers)]:
         (PLUGIN / path).write_text(json.dumps(data, indent=2) + "\n")
-    for file in [preview / "LICENSE", output / "THIRD-PARTY-NOTICES.txt", output / "server.mjs", output / "widget.html"]:
-        shutil.copyfile(file, PLUGIN / file.name)
+    shutil.copytree(output, PLUGIN, dirs_exist_ok=True)
+    shutil.copyfile(preview / "LICENSE", PLUGIN / "LICENSE")
+    shutil.copyfile(ROOT / "interactive/icon.png", PLUGIN / ".claude-plugin/icon.png")
     shutil.copyfile(ROOT / "interactive/claude.md", PLUGIN / "README.md")
     return PLUGIN
 

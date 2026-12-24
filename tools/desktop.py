@@ -15,7 +15,6 @@ def build():
     if json.loads((preview / "plugin.json").read_text())["version"] != version:
         raise ValueError("Regenerate the plugin preview first")
     output = ROOT / "runs/desktop"
-    output.mkdir(exist_ok=True)
     subprocess.run(["node", "build-desktop.mjs"], cwd=source, check=True)
     plugin = json.loads((source / "plugin.json").read_text())
     plugin["version"] = version
@@ -29,10 +28,10 @@ def build():
         PREFIX+"plugin.json": encode(plugin),
         PREFIX+"mcp.json": (source / "mcp.json").read_bytes(),
         PREFIX+"LICENSE": (preview / "LICENSE").read_bytes(),
-        PREFIX+"THIRD-PARTY-NOTICES.txt": (output / "THIRD-PARTY-NOTICES.txt").read_bytes(),
-        PREFIX+"server.mjs": (output / "server.mjs").read_bytes(),
-        PREFIX+"widget.html": (output / "widget.html").read_bytes(),
     }
+    for f in output.rglob("*"):
+        if f.is_file():
+            files[PREFIX+f.relative_to(output).as_posix()] = f.read_bytes()
     for f in (preview / "skills/namewrecker").rglob("*.md"):
         files[PREFIX+f.relative_to(preview).as_posix()] = f.read_bytes()
     path = ROOT / "runs" / f"Namewrecker-Desktop-{version}.zip"

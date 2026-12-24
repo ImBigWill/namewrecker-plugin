@@ -1,6 +1,6 @@
 {
   "name": "namewrecker",
-  "version": "2.20.0",
+  "version": "2.21.0",
   "description": "Assess an existing name, develop alternatives and build a brand in your own assistant. Includes optional local name checks and domain lookup tools.",
   "license": "MIT",
   "type": "module",

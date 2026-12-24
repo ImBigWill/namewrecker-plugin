@@ -121,7 +121,7 @@ The [local server](interactive/desktop.mjs) provides `coaching_guide`, `leap`, `
 ## Your data and your account
 
 - Namewrecker requires no API key or separate account. Your assistant’s usage limits, charges and data settings apply.
-- The plugin tools run locally. Your assistant still receives the material you share with it. Check exported drafts before sending them anywhere.
+- The plugin tools run locally. Your assistant still receives the material you share with it. Check exported drafts before sending them anywhere. Read the [privacy policy](https://namewrecker.com/privacy/).
 - The optional domain checker contacts external services. A lookup cannot establish trademark clearance, and a model’s hunch cannot tell you what customers remember.
 
 ## Contribute
@@ -150,6 +150,6 @@ See [contributing](CONTRIBUTING.md), [how we evaluate names](EVALUATION.md) and 
 
 ---
 
-A product by [Lovable Gazelle](https://lovablegazelle.com/). The plugin and skill are [MIT licensed](LICENSE). Bundled dependencies retain their own licenses.
+A product by [Lovable Gazelle](https://lovablegazelle.com/). The plugin and skill are [MIT licensed](LICENSE).
 
 The MIT license covers the code. It does not grant rights to the Namewrecker or Lovable Gazelle names or logos. If you publish a modified version, please give it your own name.

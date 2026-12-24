@@ -1,4 +1,4 @@
-import {McpServer} from "@modelcontextprotocol/sdk/server/mcp.js";
+import {Server} from "./mcp.mjs";
 import {createMcpExpressApp} from "@modelcontextprotocol/sdk/server/express.js";
 import {StreamableHTTPServerTransport} from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import {fileURLToPath} from "node:url";
@@ -6,7 +6,7 @@ import {registerComparison} from "./compare.mjs";
 import {html} from "./widget-build.mjs";
 
 export function createServer(){
-  const server=new McpServer({name:"namewrecker",version:"0.1.0"});
+  const server=new Server({name:"namewrecker",version:"0.1.0"});
   registerComparison(server,html);
   return server;
 }

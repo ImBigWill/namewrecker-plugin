@@ -27,18 +27,19 @@ export function checkFinal(input) {
   return 'The supplied phrases appear. Verify the meaning against the original request, including practical conditions left off the list. Remove invented results or customer history. Keep only facts supplied by the founder and proposed actions. Deliver the checked wording and requested count.';
 }
 
-export function registerPieceCheck(server, z) {
-  const field = n => z.string().trim().min(1).max(n);
+export function registerPieceCheck(server) {
+  const field = (maxLength, description) => ({type:'string',minLength:1,maxLength,description});
+  const list = (maxItems, maxLength, description) => ({type:'array',minItems:1,maxItems,items:field(maxLength),description});
   server.registerTool('check_piece', {
     title: 'Check the finished copy on its own',
     description: 'After leap, check the final customer-facing piece before recommending it. Submit only proposed public copy and its essential cues. Exclude private notes and rationale.',
-    inputSchema: {
-      medium: field(100).describe('The actual requested piece a customer keeps, hears, reads or forwards.'),
-      briefCues: z.array(field(160)).min(1).max(10).describe('Copy the original briefCues from leap. Do not reconstruct them from the finished copy.'),
-      cues: z.array(field(180)).min(1).max(6).describe('Distinctive phrases in the proposed execution, checked separately from the brief.'),
-      copy: field(2400).describe('Final draft of that piece alone. Exclude the pitch, surrounding campaign and commentary.'),
-      fixedName: field(160).optional().describe('Exact spelling when a fixed name must appear on this piece.')
-    },
+    inputSchema: {type:'object',properties:{
+      medium: field(100, 'The actual requested piece a customer keeps, hears, reads or forwards.'),
+      briefCues: list(10, 160, 'Copy the original briefCues from leap. Do not reconstruct them from the finished copy.'),
+      cues: list(6, 180, 'Distinctive phrases in the proposed execution, checked separately from the brief.'),
+      copy: field(2400, 'Final draft of that piece alone. Exclude the pitch, surrounding campaign and commentary.'),
+      fixedName: field(160, 'Exact spelling when a fixed name must appear on this piece.')
+    },required:['medium','briefCues','cues','copy']},
     annotations: {readOnlyHint:true, openWorldHint:false, destructiveHint:false, idempotentHint:true}
   }, async input => ({content:[{type:'text',text:checkFinal(input)}]}));
 }

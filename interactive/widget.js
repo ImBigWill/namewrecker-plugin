@@ -1,8 +1,7 @@
 import {book} from "./book.js";
 import {styles,styleOf,poster,hero,object} from "./art.js";
-import {App} from "@modelcontextprotocol/ext-apps";
+import {connectHost} from "./host.js";
 import {workshop,exchange} from "../website/stage/exchange.js";
-const app=new App({name:"Namewrecker",version:"0.1.0"});
 const main=document.querySelector("main"), status=document.querySelector("#status"), choose=document.querySelector("#choose");
 function node(tag,text){
   const el=document.createElement(tag);
@@ -31,8 +30,8 @@ function showConcept(file,concepts,i){
     const text=book(file,concepts,i);
     const resource={uri:"file:///namewrecker-brand-book.html",mimeType:"text/html",text};
     try{
-      const response=await app.downloadFile({contents:[{type:"resource",resource}]},{timeout:8000});
-      if(response.isError)throw Error();
+      const response=await host.download([{type:"resource",resource}]);
+      if(response?.isError)throw Error();
     }catch{
       if(file.pick!==i+1 || !detail.contains(more))return;
       status.textContent="Download unavailable or canceled. Copy the HTML below into a .html file, or ask for a brand book in chat.";
@@ -42,7 +41,7 @@ function showConcept(file,concepts,i){
     }
   };
 }
-app.ontoolresult=result=>{
+function showResult(result){
   detail.hidden=download.hidden=fallback.hidden=true;
   fallback.value="";
   const concepts=result.structuredContent?.concepts;
@@ -71,12 +70,13 @@ app.ontoolresult=result=>{
     const pick=file.pick;
     choose.disabled=true;
     try{
-      await app.updateModelContext({structuredContent:{...file,...(concepts?{concepts:concepts.map(({mark,...c})=>c)}:{})},content:[{type:"text",text:"Founder selected poster "+pick+". Preserve this selection. Export only the standard workshop fields to the studio. Keep concepts for the brand book."}]});
+      await host.updateContext({structuredContent:{...file,...(concepts?{concepts:concepts.map(({mark,...c})=>c)}:{})},content:[{type:"text",text:"Founder selected poster "+pick+". Preserve this selection. Export only the standard workshop fields to the studio. Keep concepts for the brand book."}]});
       if(file.pick===pick)status.textContent="Direction "+pick+" selected. Ask for your studio file in chat.";
     }catch{
       status.textContent="Tell the assistant you chose poster "+pick+".";
       choose.disabled=false;
     }
   };
-};
-app.connect().catch(()=>{status.textContent="Open this comparison in a compatible assistant."});
+}
+const host=connectHost({name:"Namewrecker",version:"0.1.0",onresult:showResult});
+host.ready.catch(()=>{status.textContent="Open this comparison in a compatible assistant."});

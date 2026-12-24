@@ -43,26 +43,28 @@ export function checkLeap({benchmark, challenger, firstUse, secondUse, simple, s
   return warning + 'Consider only these surviving options for a recommendation: '+[...new Set(survivors)].join(', ')+'. Give them equal support. Try the best device under the name people could naturally say back. Cut forced wordplay. Honor the requested count and any fixed name. Call check_piece on the finished piece alone with the same briefCues.';
 }
 
-export function registerLeap(server, z) {
-  const short = z.string().trim().min(1).max(160);
-  const piece = z.string().trim().min(1).max(480);
-  const rating = z.enum(verdicts);
+export function registerLeap(server) {
+  const text = maxLength => description => ({type:'string',minLength:1,maxLength,description});
+  const short = text(160), piece = text(480);
+  const rating = {type:'string',enum:verdicts};
+  const list = (maxItems, description) => ({type:'array',minItems:1,maxItems,items:short(),description});
+  const properties = {
+    briefCues: list(10, 'Before drafting, list short public phrases for essential facts from the brief, including where, when, costs or limits when relevant. Keep these for check_piece.'),
+    benchmark: short('First candidate name or line. For a locked name use the line.'),
+    source: short('Unrelated field and the custom, role or phrase borrowed from it.'),
+    challenger: short('Candidate from that field. For a locked name use the new line.'),
+    simple: short('A simple third option from a recognizable habit, identity or feeling. Keep its distinctive sound or image. For a fixed name use a third line.'),
+    spokenUse: piece('Use that simple candidate verbatim in one natural spoken exchange. No explanation.'),
+    assessments: {type:'object',properties:{benchmark:rating,challenger:rating,simple:rating},required:roles,description:'Judge each alone with the same descriptor. Keep via voice, image or rhythm only if natural, distinctive and fitting without its pitch or joke. Otherwise mark the failure, even for all three.'},
+    requested: {type:'integer',minimum:1,maximum:3,description:'Number of new options requested, up to three. For one challenger against an incumbent enter 1.'},
+    retired: list(3, 'Second pass only. Rejected first-pass drafts alone. Keep strong drafts in their slots. For fixed names list only rejected lines.'),
+    firstUse: piece('Short customer-facing example of the first candidate.'),
+    secondUse: piece('Short challenger example in the same medium, using the borrowed custom.')
+  };
   server.registerTool('leap', {
     title: 'Test names without the pitch',
     description: 'Compare a favorite, an outside idea and a simple spoken alternative before choosing. Judge each without its story. Allow none. Supply only proposed wording and public cues. Skip intake, assessment and closed shortlists.',
-    inputSchema: {
-      briefCues: z.array(short).min(1).max(10).describe('Before drafting, list short public phrases for essential facts from the brief, including where, when, costs or limits when relevant. Keep these for check_piece.'),
-      benchmark: short.describe('First candidate name or line. For a locked name use the line.'),
-      source: short.describe('Unrelated field and the custom, role or phrase borrowed from it.'),
-      challenger: short.describe('Candidate from that field. For a locked name use the new line.'),
-      simple: short.describe('A simple third option from a recognizable habit, identity or feeling. Keep its distinctive sound or image. For a fixed name use a third line.'),
-      spokenUse: piece.describe('Use that simple candidate verbatim in one natural spoken exchange. No explanation.'),
-      assessments: z.object({benchmark:rating,challenger:rating,simple:rating}).describe('Judge each alone with the same descriptor. Keep via voice, image or rhythm only if natural, distinctive and fitting without its pitch or joke. Otherwise mark the failure, even for all three.'),
-      requested: z.number().int().min(1).max(3).describe('Number of new options requested, up to three. For one challenger against an incumbent enter 1.'),
-      retired: z.array(short).min(1).max(3).optional().describe('Second pass only. Rejected first-pass drafts alone. Keep strong drafts in their slots. For fixed names list only rejected lines.'),
-      firstUse: piece.describe('Short customer-facing example of the first candidate.'),
-      secondUse: piece.describe('Short challenger example in the same medium, using the borrowed custom.')
-    },
+    inputSchema: {type:'object',properties,required:Object.keys(properties).filter(key => key !== 'retired')},
     annotations: {readOnlyHint:true,openWorldHint:false,destructiveHint:false,idempotentHint:true}
   }, async input => ({content:[{type:'text',text:checkLeap(input)}]}));
 }

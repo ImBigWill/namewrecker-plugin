@@ -35,4 +35,4 @@ body:
     id: version
     attributes:
       label: Version and platform, if relevant
-      placeholder: e.g. 2.20.0, Codex on macOS
+      placeholder: e.g. 2.21.0, Codex on macOS

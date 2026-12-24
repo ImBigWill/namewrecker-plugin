@@ -1,34 +1,34 @@
-import {registerAppTool,registerAppResource,RESOURCE_MIME_TYPE} from "@modelcontextprotocol/ext-apps/server";
-import {z} from "zod";
 import {exchange,workshop} from "../website/stage/exchange.js";
 import {MARK,styles,styleOf} from "./art.js";
 
 const uri="ui://namewrecker/universes-v4.html";
-const poster=z.object({name:z.string().max(80),line:z.string().max(120)}).strict();
-const copy=z.string().trim().min(1).max(260);
-const concept=z.object({
-  positioning:copy,reason:copy,risk:copy,test:copy,art:copy,voice:copy,subhead:copy,
-  cta:z.string().trim().min(1).max(45),intro:copy,campaign:copy,
-  style:z.enum(styles.map(s=>s.key)).optional().describe("Visual treatment that suits this business: "+styles.map(s=>s.key+" ("+s.use+")").join("; ")+". Use a different one for each direction. Defaults to sign, signal, shutter by position."),
-  mark:z.string().min(1).max(6000).regex(MARK).optional().describe("One flat silhouette of a real object from this direction, as SVG path data only. Center at 0,0, draw from -100 to 100, filled evenodd. Aim for under 1500 characters.")
-}).strict();
+const mimeType="text/html;profile=mcp-app";
+const text=(maxLength,description)=>({type:"string",maxLength,description});
+const filled=(maxLength,description)=>({type:"string",minLength:1,maxLength,description});
+const three=(items,description)=>({type:"array",minItems:3,maxItems:3,items,description});
+const poster={type:"object",properties:{name:text(80),line:text(120)},required:["name","line"],additionalProperties:false};
+const copy=filled(260);
+const brief={positioning:copy,reason:copy,risk:copy,test:copy,art:copy,voice:copy,subhead:copy,cta:filled(45),intro:copy,campaign:copy};
+const concept={type:"object",properties:{...brief,
+  style:{type:"string",enum:styles.map(s=>s.key),description:"Visual treatment that suits this business: "+styles.map(s=>s.key+" ("+s.use+")").join("; ")+". Use a different one for each direction. Defaults to sign, signal, shutter by position."},
+  mark:{...filled(6000,"One flat silhouette of a real object from this direction, as SVG path data only. Center at 0,0, draw from -100 to 100, filled evenodd. Aim for under 1500 characters."),pattern:MARK.source}
+},required:Object.keys(brief),additionalProperties:false};
 export function registerComparison(server, html){
-  registerAppResource(server,"Three brand directions",uri,{},async()=>({contents:[
-    {uri,mimeType:RESOURCE_MIME_TYPE,text:html,_meta:{ui:{csp:{connectDomains:[],resourceDomains:[]}}}}
-  ]}));
-  registerAppTool(server,"compare_directions",{
+  server.registerResource({uri,name:"Three brand directions",mimeType},()=>(
+    {uri,mimeType,text:html,_meta:{ui:{csp:{connectDomains:[],resourceDomains:[]}}}}));
+  server.registerTool("compare_directions",{
     title:"Compare three brand directions",
     description:"Show three completed Namewrecker posters for the founder to choose from. Only use after developing all three. Exclude private feedback.",
-    inputSchema:{
-      mode:z.enum(["fresh","keep","challenge"]),
-      name:z.string().max(80).describe("Current name, empty for fresh"),
-      answers:z.array(z.string().max(600)).length(6).describe("Offer, customer story or empty, convention, ambition, influence, seed (60 characters max)"),
-      detail:z.string().max(120).optional(),pick:z.number().int().min(1).max(3),
-      concepts:z.array(concept).length(3).optional().describe("For a full workshop include three complete brand directions in poster order, with specific creative rationale, art direction, usable copy and a falsifiable test."),
-      posters:z.array(poster).length(3).describe("Practical relief, belonging and rebellion. Repeat the exact locked name in keep mode.")
-    },
+    inputSchema:{type:"object",properties:{
+      mode:{type:"string",enum:["fresh","keep","challenge"]},
+      name:text(80,"Current name, empty for fresh"),
+      answers:{type:"array",minItems:6,maxItems:6,items:text(600),description:"Offer, customer story or empty, convention, ambition, influence, seed (60 characters max)"},
+      detail:text(120),pick:{type:"integer",minimum:1,maximum:3},
+      concepts:three(concept,"For a full workshop include three complete brand directions in poster order, with specific creative rationale, art direction, usable copy and a falsifiable test."),
+      posters:three(poster,"Practical relief, belonging and rebellion. Repeat the exact locked name in keep mode.")
+    },required:["mode","name","answers","pick","posters"]},
     annotations:{readOnlyHint:true,openWorldHint:false,destructiveHint:false,idempotentHint:true},
-    _meta:{ui:{resourceUri:uri}}
+    _meta:{ui:{resourceUri:uri},"ui/resourceUri":uri}
   },async input=>{
     if(input.concepts&&new Set(input.concepts.map(styleOf)).size<3)
       return {isError:true,content:[{type:"text",text:"Give each direction a different style. A direction without one uses sign, signal or shutter by position."}]};

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {mkdtempSync,rmSync,readFileSync,readdirSync} from "node:fs";
+import {mkdtempSync,rmSync,readFileSync,readdirSync,statSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,relative,resolve} from "node:path";
 import {Client} from "@modelcontextprotocol/sdk/client/index.js";
@@ -54,8 +54,14 @@ try {
   const {command,args} = JSON.parse(readFileSync(join(claude,".mcp.json"))).mcpServers.namewrecker;
   assert.equal(command,"node");
   await exercise({command:process.execPath,args:args.map(a=>a.replace("${CLAUDE_PLUGIN_ROOT}",claude)),cwd:dir});
-  for (const file of ["server.mjs","widget.html","skills/namewrecker/SKILL.md"])
+  for (const file of list(cwd).filter(f=>/^(server|widget|lib|skills)/.test(f)))
     assert.deepEqual(readFileSync(join(claude,file)),readFileSync(join(cwd,file)),file+" differs between plugins");
+  // The Claude plugin directory holds larger text files for a manual review.
+  for (const root of [claude,codex]) for (const file of list(root)) {
+    if (!file.endsWith(".png")) assert.ok(statSync(join(root,file)).size < 256*1024,file+" is over 256 KB");
+    if (/\.m?js$/.test(file)) for (const [,from] of readFileSync(join(root,file),"utf8").matchAll(/^import .*from "([^"]+)"/gm))
+      assert.match(from,/^(\.|node:)/,file+" needs a package");
+  }
   console.log("Both plugins passed stdio, guide, workshop and widget checks.");
 } finally {
   rmSync(dir,{recursive:true,force:true});
