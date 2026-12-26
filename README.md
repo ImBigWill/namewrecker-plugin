@@ -1,7 +1,7 @@
 ![Namewrecker by Lovable Gazelle. Should you keep the name or kill it?](assets/namewrecker.png)
 
 <p align="center">
-  <a href="#try-it-in-one-minute"><b>Try it</b></a> ·
+  <a href="#start-here"><b>Start here</b></a> ·
   <a href="#claude-code-plugin">Claude Code plugin</a> ·
   <a href="#codex-plugin">Codex plugin</a> ·
   <a href="https://x.ai/bot/xdYxn9tiYtYA-EHkRDX02">Grok Bot</a> ·
@@ -16,9 +16,25 @@
 
 Namewrecker is a naming coach for your own AI assistant. Bring a business, a product, a shortlist, or a name you’ve already paid to put on the truck. Get a recommendation, the best argument against it, and a cheap way to find out who’s right.
 
-## Try it in one minute
+## Start here
 
-Copy the [coaching guide](skill/SKILL.md) into your assistant or install one of the options below. Try this fictional brief.
+Just want to check a name? [Ask the 8 ball](https://namewrecker.com/). Nothing to install.
+
+Want the coach in your own AI? Pick the one you use.
+
+| You use | Do this | What you get |
+| --- | --- | --- |
+| ChatGPT, Claude or any chat | Copy the [coaching guide](skill/SKILL.md) into a new chat | Coaching in that conversation |
+| Claude Code | [Run two commands](#claude-code-plugin) | The coach and four local tools. Poster directions arrive as text |
+| Codex | [Run two commands](#codex-plugin) | The coach and four local tools, including a comparison of three poster concepts |
+| Grok Bot | [Add the bot](https://x.ai/bot/xdYxn9tiYtYA-EHkRDX02) | Coaching in chat, with No filter if you ask |
+| Cursor or another agent that reads SKILL.md | [Install the skill](#standalone-skill) | The same coaching, reference guides and optional command-line checks |
+
+You only need one. Then say what you’re naming.
+
+## What it sounds like
+
+Here’s a fictional brief to try.
 
 > I’m starting a mobile tire repair service called Slow Leak. People call us from the shoulder of the highway. Should I keep it?
 
@@ -37,17 +53,9 @@ Ask for a roast or say “No filter” in the chat. Say “keep it clean” to s
 
 These are sample answers. Your assistant writes its own. Sometimes the best fix costs less than a new sign. [Meet the café with a hidden hours sign.](examples/night-shift.md)
 
-## Pick one installation
+## Install
 
-| If you want… | Choose | What you get |
-| --- | --- | --- |
-| A workshop in Claude Code | [Claude Code plugin](#claude-code-plugin) | The skill and four local tools. Poster directions arrive as text |
-| A workshop in Codex | [Codex plugin](#codex-plugin) | The skill and four local tools, including a comparison of three poster concepts |
-| Naming advice in the Grok Bot app | [Add to Grok Bot](https://x.ai/bot/xdYxn9tiYtYA-EHkRDX02) | Chat coaching with optional No filter. The four local tools are only in the plugins |
-| Coaching in an agent that reads SKILL.md | [Standalone skill](#standalone-skill) | The same method, reference guides and optional command-line checks |
-| One quick opinion | [Coaching guide](skill/SKILL.md) | Plain text to paste into a conversation |
-
-Each plugin includes the skill. Installing both in the same assistant can give you two copies.
+Each plugin already includes the skill, so don’t add the standalone skill to the same assistant.
 
 ### Claude Code plugin
 
@@ -62,7 +70,7 @@ Start a new session and describe what you’re naming, or run `/namewrecker:name
 
 Claude Code asks before it uses each tool. To approve all four at once, open `/permissions` and allow `mcp__plugin_namewrecker_namewrecker`. They run on your computer and make no network calls.
 
-The terminal shows poster directions as text. To see them as posters, ask for a workshop file and choose **Open workshop** at [namewrecker.com](https://namewrecker.com/#home).
+The terminal shows poster directions as text. To see them as posters, ask for a workshop file and open it at [namewrecker.com](https://namewrecker.com/#home).
 
 To update later, run these and start a new session.
 
